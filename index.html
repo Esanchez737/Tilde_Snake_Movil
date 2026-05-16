@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Acentuación-Snake: El Devorador de Tildes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== LAYOUT PRINCIPAL ===== -->
+    <div id="app-wrapper">
+
+        <!-- BARRA SUPERIOR: regla + stats -->
+        <div id="top-bar">
+            <div id="rule-box">
+                <span class="label">Regla</span>
+                <span id="current-rule" class="rule-value"></span>
+            </div>
+            <div id="stats-row">
+                <div class="stat-chip">
+                    <span class="stat-label">Puntos</span>
+                    <span id="score-display" class="stat-value teal">0</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-label">Vidas</span>
+                    <span id="lives-display" class="stat-value red">5</span>
+                </div>
+                <button id="sound-toggle" onclick="toggleSound()">🔊</button>
+            </div>
+        </div>
+
+        <!-- TABLERO -->
+        <div id="game-container">
+            <div id="game-board"></div>
+        </div>
+
+        <!-- CONTROLES TÁCTILES -->
+        <div id="dpad">
+            <div class="dpad-row">
+                <button class="dpad-btn" ontouchstart="handleInput('UP')" onclick="handleInput('UP')">▲</button>
+            </div>
+            <div class="dpad-row middle">
+                <button class="dpad-btn" ontouchstart="handleInput('LEFT')" onclick="handleInput('LEFT')">◀</button>
+                <div class="dpad-center"></div>
+                <button class="dpad-btn" ontouchstart="handleInput('RIGHT')" onclick="handleInput('RIGHT')">▶</button>
+            </div>
+            <div class="dpad-row">
+                <button class="dpad-btn" ontouchstart="handleInput('DOWN')" onclick="handleInput('DOWN')">▼</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL GAME OVER ===== -->
+    <div id="game-over-modal" class="modal-overlay hidden">
+        <div class="modal-card border-red">
+            <h2 class="modal-title red">¡FIN DEL JUEGO!</h2>
+            <p class="modal-body">Has perdido todas tus vidas.</p>
+            <p class="modal-score-label">Puntuación Final</p>
+            <p id="final-score" class="modal-score teal">0</p>
+            <button onclick="window.location.reload()" class="modal-btn red-btn">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL INICIO ===== -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-card border-indigo">
+            <h2 class="modal-title indigo">TILDESNAKE</h2>
+            <p class="modal-body">Come la palabra que cumple la <strong>Regla Activa</strong>. Evita las incorrectas o perderás vidas.</p>
+            <ul class="modal-list">
+                <li>⬆️ Desliza o usa los botones para mover la serpiente.</li>
+                <li>✅ Palabra correcta = creces y sumas puntos.</li>
+                <li>❌ Palabra incorrecta = pierdes una vida.</li>
+                <li>🚀 El juego se acelera a partir de 5 aciertos.</li>
+            </ul>
+            <button id="start-button" onclick="startGame()" class="modal-btn indigo-btn">¡Jugar!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
